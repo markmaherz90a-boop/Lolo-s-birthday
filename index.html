@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday لُدْجي 💫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+            padding: 40px 20px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .intro h1 {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .intro p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        /* كارت التهنئة */
+        .greeting-card {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 30px;
+            margin: 30px 0;
+            box-shadow: 0 25px 50px rgba(102,126,234,0.4);
+            text-align: center;
+            animation: cardSlideIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .greeting-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        .greeting-card h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting-card .name {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: none;
+        }
+
+        .greeting-card p {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+
+        .name-input-section {
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 15px 20px;
+            font-size: 1.2em;
+            border: 3px solid #ff9a9e;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            width: 250px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff6b6b;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.3);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,107,107,0.4);
+        }
+
+        .playlist-controls {
+            text-align: center;
+            margin: 30px 0;
+            display: none;
+        }
+
+        .playlist-btn {
+            padding: 15px 35px;
+            font-size: 1.2em;
+            margin: 0 15px;
+            border-radius: 50px;
+        }
+
+        .playlist-btn.active {
+            background: linear-gradient(45deg, #6bcf7f, #00d4aa);
+            box-shadow: 0 10px 25px rgba(107,207,127,0.4);
+        }
+
+        .music-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .song-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .song-card.playing {
+            background: linear-gradient(135deg, #6bcf7f, #00d4aa);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        .song-title {
+            font-size: 1.8em;
+            color: #ff6b6b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .song-card.playing .song-title {
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .song-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #6bcf7f, #00d4aa);
+            border: none;
+            font-size: 1.5em;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .play-btn:hover:not(.disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(107,207,127,0.4);
+        }
+
+        .play-btn.disabled {
+            background: #ddd;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .lyrics-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lyrics-btn:hover {
+            background: linear-gradient(45deg, #ff6b6b, #ff9a9e);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .rating-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .rating-label {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .song-card.playing .rating-label {
+            color: white;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .star {
+            font-size: 2em;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .star.active {
+            color: #ffd93d;
+            text-shadow: 0 0 10px #ffd93d;
+        }
+
+        /* تنسيق كلمات الأغاني الجديد */
+        .lyrics-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lyrics-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 25px;
+            max-width: 90%;
+            max-height: 85%;
+            overflow-y: auto;
+            box-shadow: 0 25px 75px rgba(0,0,0,0.7);
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5em;
+            color: #ffd93d;
+            cursor: pointer;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid #ffd93d;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #ffd93d;
+            color: #667eea;
+            transform: scale(1.1);
+        }
+
+        .lyrics-content h3 {
+            color: #ffd93d;
+            font-size: 1.8em;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .verse-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border-left: 5px solid #ffd93d;
+        }
+
+        .verse-title {
+            font-size: 1.3em;
+            color: #ffd93d;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .lyrics-line {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .lyrics-line:hover {
+            background: rgba(255,217,61,0.2);
+            transform: translateX(-5px);
+        }
+
+        .chorus {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d) !important;
+            color: white !important;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .bridge {
+            background: linear-gradient(90deg, #6bcf7f, #00d4aa) !important;
+            color: white !important;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes cardSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(100px) scale(0.8); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .intro h1 { font-size: 2em; }
+            .input-group { flex-direction: column; align-items: center; }
+            input[type="text"] { width: 100%; max-width: 300px; }
+            .music-section { grid-template-columns: 1fr; }
+            .greeting-card h2 { font-size: 2.2em; }
+            .greeting-card .name { font-size: 2.8em; }
+            .lyrics-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- المقدمة -->
+        <div class="intro">
+            <h1>🎉 Happy Birthday! 🎉</h1>
+            <p>قبل أي حاجة… أنا <strong>الأخ الصغير الرسمي هنا 😌</strong></p>
+            <p>والموقع ده معمول علشانك انتي , المكان ده معمول ليكي انتي وبس</p>
+        </div>
+
+        <!-- إدخال الاسم -->
+        <div class="name-input-section">
+            <h2>📝 اكتبي اسمك وعمرك عشان كارت التهنئة الخاص بيكي!</h2>
+            <div class="input-group">
+                <input type="text" id="userName" placeholder="اسمك الجميل 💖" maxlength="20" value="لُدْجي">
+                <input type="text" id="userAge" placeholder="عمرك الجديد 🎂" maxlength="3" value="19">
+                <button class="btn" onclick="generateGreeting()">🎊 اعملي كارت التهنئة! 🎊</button>
+            </div>
+        </div>
+
+        <!-- كارت التهنئة -->
+        <div class="greeting-card" id="greetingCard">
+            <h2>Happy Birthday</h2>
+            <div class="name" id="cardName">لُدْجي</div>
+            <p>النهاردة يومك وأنتِ النجمة الوحيدة ✨</p>
+            <p>كل سنة وأنتِ طيبة ونور الدنيا كلها 💫</p>
+            <div class="age-badge" id="cardAge">19</div>
+        </div>
+
+        <!-- أزرار التحكم في القائمة -->
+        <div class="playlist-controls" id="playlistControls">
+            <button class="playlist-btn" onclick="setPlaylistMode('manual')">🎛️ يدوي</button>
+            <button class="playlist-btn active" onclick="setPlaylistMode('sequential')">🔄 تلقائي بالترتيب</button>
+            <button class="playlist-btn" onclick="playAllSongs()">▶️ شغّلي الكل</button>
+        </div>
+
+        <!-- قسم الأغاني -->
+        <div class="music-section" id="musicSection" style="display: none;">
+            <div class="song-card" data-index="0">
+                <div class="song-title">🎵 Lodgy Nineteen</div>
+                <div class="song-controls">
+                    <button class="play-btn" onclick="toggleSong(0)">▶️</button>
+                    <button class="lyrics-btn" onclick="showLyrics(0)">كلمات الأغنية 📜</button>
+                </div>
+                <div class="rating-section">
+                    <div class="rating-label">قيمي الأغنية من 10 ⭐</div>
+                    <div class="stars" id="stars0"></div>
+                    <div id="rating0">لم تقيمي بعد</div>
+                </div>
+            </div>
+
+            <div class="song-card" data-index="1">
+                <div class="song-title">🎵 Ludji Tonight</div>
+                <div class="song-controls">
+                    <button class="play-btn disabled" onclick="toggleSong(1)">▶️</button>
+                    <button class="lyrics-btn" onclick="showLyrics(1)">كلمات الأغنية 📜</button>
+                </div>
+                <div class="rating-section">
+                    <div class="rating-label">قيمي الأغنية من 10 ⭐</div>
+                    <div class="stars" id="stars1"></div>
+                    <div id="rating1">لم تقيمي بعد</div>
+                </div>
+            </div>
+
+            <div class="song-card" data-index="2">
+                <div class="song-title">🎵 Lolo's Day</div>
+                <div class="song-controls">
+                    <button class="play-btn disabled" onclick="toggleSong(2)">▶️</button>
+                    <button class="lyrics-btn" onclick="showLyrics(2)">كلمات الأغنية 📜</button>
+                </div>
+                <div class="rating-section">
+                    <div class="rating-label">قيمي الأغنية من 10 ⭐</div>
+                    <div class="stars" id="stars2"></div>
+                    <div id="rating2">لم تقيمي بعد</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الكلمات المنسقة -->
+    <div class="lyrics-modal" id="lyricsModal">
+        <div class="lyrics-content" id="lyricsContent"></div>
+    </div>
+
+    <audio id="audio0" preload="auto">
+        <!-- ضعي رابط الأغنية الأولى هنا -->
+        <source src="Lodgy Nineteen.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio1" preload="auto">
+        <source src="Ludji Tonight.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio2" preload="auto">
+        <source src="Lolo's day.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // كلمات الأغاني منسقة بشكل جميل مع المسافات الأصلية
+        const formattedLyrics = {
+            0: `
+                <h3>🎵 Lodgy Nineteen 🎵</h3>
+                
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 1]</div>
+                    <div class="lyrics-line">Lodgy walked in fresh</div>
+                    <div class="lyrics-line">All eyes on you tonight</div>
+                    <div class="lyrics-line">Nineteen candles glow</div>
+                    <div class="lyrics-line">You make the room feel right</div>
+                    <div class="lyrics-line"></div>
+                    <div class="lyrics-line">Got that cool-who?-shine</div>
+                    <div class="lyrics-line">Smile like a winning card</div>
+                    <div class="lyrics-line">Today is all for you</div>
+                    <div class="lyrics-line">You never have to try hard</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Pre-Chorus]</div>
+                    <div class="lyrics-line">Hold up, make a wish</div>
+                    <div class="lyrics-line">Close your eyes, go big</div>
+                    <div class="lyrics-line">One more year looks good on you</div>
+                    <div class="lyrics-line">Yeah, you know you did</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title chorus">[Chorus]</div>
+                    <div class="lyrics-line chorus">Lodgy, Lodgy, nineteen</div>
+                    <div class="lyrics-line chorus">(yeah, Lodgy, nineteen)</div>
+                    <div class="lyrics-line chorus">Shine so clean, so mean</div>
+                    <div class="lyrics-line chorus">(shine so clean)</div>
+                    <div class="lyrics-line chorus">Lodgy, Lodgy, nineteen</div>
+                    <div class="lyrics-line chorus">Make that wish come true</div>
+                    <div class="lyrics-line chorus">Nineteen looks good on you</div>
+                    <div class="lyrics-line chorus">Nineteen looks good on you</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 2]</div>
+                    <div class="lyrics-line">Cake on the table now</div>
+                    <div class="lyrics-line">Laughing with your crew</div>
+                    <div class="lyrics-line">Pictures in your phone</div>
+                    <div class="lyrics-line">Every one of them suits you</div>
+                    <div class="lyrics-line"></div>
+                    <div class="lyrics-line">Big plans, fresh dreams</div>
+                    <div class="lyrics-line">That's your season now</div>
+                    <div class="lyrics-line">Step in like you own it</div>
+                    <div class="lyrics-line">Show them how, show them how</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title chorus">[Final Chorus]</div>
+                    <div class="lyrics-line chorus">Lodgy, Lodgy, nineteen</div>
+                    <div class="lyrics-line chorus">(yeah, Lodgy, nineteen)</div>
+                    <div class="lyrics-line chorus">Shine so clean, so mean</div>
+                    <div class="lyrics-line chorus">(shine so clean)</div>
+                    <div class="lyrics-line chorus">Lodgy, Lodgy, nineteen</div>
+                    <div class="lyrics-line chorus">Make that wish come true</div>
+                    <div class="lyrics-line chorus">Nineteen looks good on you</div>
+                    <div class="lyrics-line chorus">Nineteen looks good on you</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Outro]</div>
+                    <div class="lyrics-line">Happy birthday, Lodgy</div>
+                    <div class="lyrics-line">This one's all for you</div>
+                    <div class="lyrics-line">Happy birthday, Lodgy</div>
+                    <div class="lyrics-line">Nineteen, and brand new</div>
+                </div>
+            `,
+
+            1: `
+                <h3>🎵 Ludji Tonight 🎵</h3>
+                
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 1]</div>
+                    <div class="lyrics-line">Cake on the table, candles glow</div>
+                    <div class="lyrics-line">Friends at the door, let the good times roll</div>
+                    <div class="lyrics-line">Ludji came in shining, head to toe</div>
+                    <div class="lyrics-line">Tonight's your night, baby, here we go</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Pre-Chorus]</div>
+                    <div class="lyrics-line">Count it down, feel that smile</div>
+                    <div class="lyrics-line">One more step, one more mile</div>
+                    <div class="lyrics-line">Hands up high, don't be shy</div>
+                    <div class="lyrics-line">Baby, it's your turn tonight</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title chorus">[Chorus]</div>
+                    <div class="lyrics-line chorus">HBD HER NAME IS لُدْجي</div>
+                    <div class="lyrics-line chorus">HBD HER NAME IS لُدْجي</div>
+                    <div class="lyrics-line chorus">Nineteen and you own the room</div>
+                    <div class="lyrics-line chorus">Shine so hard, you light it up soon</div>
+                    <div class="lyrics-line chorus">HBD HER NAME IS لُدْجي</div>
+                    <div class="lyrics-line chorus">HBD HER NAME IS لُدْجي</div>
+                    <div class="lyrics-line chorus">Make a wish, then take your crown</div>
+                    <div class="lyrics-line chorus">Everybody loves your sound</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 2]</div>
+                    <div class="lyrics-line">Pink on the plate and confetti rain</div>
+                    <div class="lyrics-line">Your laugh hits loud like a summer train</div>
+                    <div class="lyrics-line">Best kind of chaos, sweet and free</div>
+                    <div class="lyrics-line">You make the whole night look easy</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title bridge">[Bridge]</div>
+                    <div class="lyrics-line bridge">[Filtered Breakdown]</div>
+                    <div class="lyrics-line bridge">Blow out the flame, hold that breath</div>
+                    <div class="lyrics-line bridge">New year, new spark, no regrets</div>
+                    <div class="lyrics-line bridge">Just one more cheer, one more spin</div>
+                    <div class="lyrics-line bridge">Ludji, let the best begin</div>
+                </div>
+            `,
+
+            2: `
+                <h3>🎵 Lolo's Day 🎵</h3>
+                
+                <div class="verse-section">
+                    <div class="verse-title">It’s your day, لُدْجي ✨</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 1]</div>
+                    <div class="lyrics-line">النهارده الجو مختلف شوية</div>
+                    <div class="lyrics-line">فيه حاجة حلوة جاية</div>
+                    <div class="lyrics-line">ضحكتك ماليه الحتة نور</div>
+                    <div class="lyrics-line">وكل حاجة بقت ليها لون</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Pre-Chorus]</div>
+                    <div class="lyrics-line">19 وبتبدأ الحكاية</div>
+                    <div class="lyrics-line">خطوة جديدة ونفس البداية</div>
+                    <div class="lyrics-line">كل اللي جاي ليكي أحلى</div>
+                    <div class="lyrics-line">واللي فات ده كان مجرد تجربة</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title chorus">[Chorus]</div>
+                    <div class="lyrics-line chorus">Happy Birthday لُدْجي 🎉</div>
+                    <div class="lyrics-line chorus">خلي الدنيا تغني معاكي</div>
+                    <div class="lyrics-line chorus">عيشي يومك وانسي بكرة</div>
+                    <div class="lyrics-line chorus">اللحظة دي بتاعتك انتي</div>
+                    <div class="lyrics-line chorus"></div>
+                    <div class="lyrics-line chorus">Happy Birthday لُدْجي 💫</div>
+                    <div class="lyrics-line chorus">خلي الضحكة تبقى عادي</div>
+                    <div class="lyrics-line chorus">19 شكلها لايق</div>
+                    <div class="lyrics-line chorus">والسنة دي ليكي أكيد</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title">[Verse 2]</div>
+                    <div class="lyrics-line">مش لازم كلام كتير يتقال</div>
+                    <div class="lyrics-line">بس يومك يستاهل احتفال</div>
+                    <div class="lyrics-line">يمكن مش أقرب ناس لبعض</div>
+                    <div class="lyrics-line">بس وجودك دايمًا له معنى</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title bridge">[Bridge]</div>
+                    <div class="lyrics-line bridge">غنّي… اضحكي… سيبي الوقت يعدي</div>
+                    <div class="lyrics-line bridge">خلي كل حلم جواكي يعدّي الحدّي</div>
+                    <div class="lyrics-line bridge">واللي جاي ليكي أجمل بكتير</div>
+                    <div class="lyrics-line bridge">وكل حاجة تبقى زي ما انتي عايزة تصير</div>
+                </div>
+
+                <div class="verse-section">
+                    <div class="verse-title chorus">[Chorus - Repeat]</div>
+                    <div class="lyrics-line chorus">Happy Birthday لُدْجي 🎉</div>
+                    <div class="lyrics-line chorus">خلي الدنيا تغني معاكي...</div>
+                </div>
+            `
+        };
+
+        let currentSongs = [false, false, false];
+        let ratings = [0, 0, 0];
+        let playlistMode = 'sequential';
+        let currentSongIndex = 0;
+
+        function generateGreeting() {
+            const name = document.getElementById('userName').value || 'لُدْجي';
+            const age = document.getElementById('userAge').value || '19';
+            
+            document.getElementById('cardName').textContent = name;
+            document.getElementById('cardAge').textContent = age;
+            document.getElementById('greetingCard').style.display = 'block';
+            
+            document.getElementById('musicSection').style.display = 'grid';
+            document.getElementById('playlistControls').style.display = 'block';
+            
+            sessionStorage.setItem('userName', name);
+            sessionStorage.setItem('userAge', age);
+        }
+
+        function setPlaylistMode(mode) {
+            playlistMode = mode;
+            document.querySelectorAll('.playlist-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function playAllSongs() {
+            currentSongIndex = 0;
+            playSequentialSong();
+        }
+
+        function playSequentialSong() {
+            stopAllSongs();
+            
+            if (currentSongIndex >= 3) {
+                currentSongIndex = 0;
+            }
+            
+            const audio = document.getElementById(`audio${currentSongIndex}`);
+            const card = document.querySelector(`[data-index="${currentSongIndex}"]`);
+            const btn = card.querySelector('.play-btn');
+            
+            audio.play().then(() => {
+                currentSongs[currentSongIndex] = true;
+                btn.textContent = '⏸️';
+                card.classList.add('playing');
+                
+                if (playlistMode === 'sequential') {
+                    setTimeout(() => {
+                        currentSongIndex++;
+                        playSequentialSong();
+                    }, 30000);
+                }
+            }).catch(() => {
+                currentSongIndex++;
+                playSequentialSong();
+            });
+        }
+
+        function toggleSong(index) {
+            if (playlistMode === 'sequential' && index !== currentSongIndex) {
+                return;
+            }
+            
+            const audio = document.getElementById(`audio${index}`);
+            const card = document.querySelector(`[data-index="${index}"]`);
+            const btn = card.querySelector('.play-btn');
+            
+            if (currentSongs[index]) {
+                audio.pause();
+                audio.currentTime = 0;
+                btn.textContent = '▶️';
+                card.classList.remove('playing');
+                currentSongs[index] = false;
+            } else {
+                stopAllSongs();
+                audio.play();
+                btn.textContent = '⏸️';
+                card.classList.add('playing');
+                currentSongs[index] = true;
+            }
+        }
+
+        function stopAllSongs() {
+            for (let i = 0; i < 3; i++) {
+                const audio = document.getElementById(`audio${i}`);
+                const card = document.querySelector(`[data-index="${i}"]`);
+                const btn = card.querySelector('.play-btn');
+                
+                audio.pause();
+                audio.currentTime = 0;
+                btn.textContent = '▶️';
+                card.classList.remove('playing');
+                currentSongs[i] = false;
+            }
+        }
+
+        function showLyrics(index) {
+            document.getElementById('lyricsContent').innerHTML = formattedLyrics[index];
+            document.getElementById('lyricsContent').scrollTop = 0;
+            document.getElementById('lyricsModal').style.display = 'block';
+        }
+
+        function closeLyrics() {
+            document.getElementById('lyricsModal').style.display = 'none';
+        }
+
+        function initStars() {
+            for (let i = 0; i < 3; i++) {
+                const starsContainer = document.getElementById(`stars${i}`);
+                for (let j = 1; j <= 10; j++) {
+                    const star = document.createElement('span');
+                    star.className = 'star';
+                    star.textContent = '⭐';
+                    star.onclick = () => setRating(i, j);
+                    starsContainer.appendChild(star);
+                }
+            }
+        }
+
+        function setRating(songIndex, rating) {
+            ratings[songIndex] = rating;
+            const stars = document.querySelectorAll(`#stars${songIndex} .star`);
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+            document.getElementById(`rating${songIndex}`).textContent = 
+                `تقييمك: ${rating}/10 ⭐`;
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('lyricsModal');
+            if (event.target === modal) {
+                closeLyrics();
+            }
+        }
+
+        window.onload = function() {
+            initStars();
+            const savedName = sessionStorage.getItem('userName');
+            const savedAge = sessionStorage.getItem('userAge');
+            if (savedName) {
+                document.getElementById('userName').value = savedName;
+                document.getElementById('userAge').value = savedAge;
+                generateGreeting();
+            }
+        }
+    </script>
+</body>
+</html>
